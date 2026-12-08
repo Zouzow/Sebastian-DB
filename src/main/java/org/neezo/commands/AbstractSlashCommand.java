@@ -2,6 +2,7 @@ package org.neezo.commands;
 
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 
+import java.util.Collections;
 import java.util.List;
 
 public abstract class AbstractSlashCommand implements SlashCommand {
@@ -27,6 +28,6 @@ public abstract class AbstractSlashCommand implements SlashCommand {
 
     @Override
     public List<OptionData> getOptions() {
-        return options;
+        return Collections.unmodifiableList(options);
     }
 }

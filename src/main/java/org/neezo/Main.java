@@ -1,21 +1,29 @@
 package org.neezo;
 
-import io.github.cdimascio.dotenv.Dotenv;
 import net.dv8tion.jda.api.JDABuilder;
-import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.requests.GatewayIntent;
+import org.neezo.commands.CommandRegistry;
+import org.neezo.commands.PingCommand;
+import org.neezo.commands.RepeatCommand;
+import org.neezo.config.BotConfig;
+import org.neezo.listeners.ReadyUp;
 import org.neezo.listeners.SlashCommandListener;
 
-public class Main extends ListenerAdapter {
+public class Main {
 
     public static void main(String[] args) {
-        Dotenv dotenv = Dotenv.load();
-        String token = dotenv.get("BOT_TOKEN");
-        String guildId = dotenv.get("TEST_GUILD_ID");
+        BotConfig config = new BotConfig();
+        CommandRegistry registry = new CommandRegistry();
+        registry.registerAll(
+                new PingCommand(),
+                new RepeatCommand()
+        );
+        ReadyUp ready = new ReadyUp(config.getGuildId(), registry);
+        SlashCommandListener slashCommandListener = new SlashCommandListener(registry);
 
-        JDABuilder.createDefault(token)
+        JDABuilder.createDefault(config.getBotToken())
                 .enableIntents(GatewayIntent.MESSAGE_CONTENT)
-                .addEventListeners(new SlashCommandListener(guildId)) // temporary until finished
+                .addEventListeners(ready, slashCommandListener)
                 .build();
 
     }
