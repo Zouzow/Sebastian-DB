@@ -12,10 +12,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Listens for the JDA {@link ReadyEvent} and synchronizes all registered
+ * slash commands with the target Discord guild upon startup.
+ */
 public class ReadyUp extends ListenerAdapter {
     private final List<CommandData> commands = new ArrayList<>();
     private final String guildId;
 
+    /**
+     * Constructs a startup listener that prepares slash command definitions
+     * from the given registry for a specific Discord guild.
+     *
+     * @param guildId  the ID of the Discord guild where commands will be registered
+     * @param registry the central registry providing the bot's slash commands
+     */
     public ReadyUp(String guildId, CommandRegistry registry) {
         this.guildId = guildId;
         addSlashCommands(registry.getCommands());

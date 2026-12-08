@@ -9,8 +9,20 @@ import org.neezo.config.BotConfig;
 import org.neezo.listeners.ReadyUp;
 import org.neezo.listeners.SlashCommandListener;
 
+/**
+ * Entry point and composition root of the Sebastian Discord bot.
+ * <p>
+ * Initializes configuration, populates the command registry, wires event
+ * listeners, and starts the JDA instance.
+ */
 public class Main {
 
+    /**
+     * Boots the Discord bot application.
+     *
+     * @param args command-line arguments (not used)
+     * @throws IllegalStateException if required environment variables are missing
+     */
     public static void main(String[] args) {
         BotConfig config = new BotConfig();
         CommandRegistry registry = new CommandRegistry();
