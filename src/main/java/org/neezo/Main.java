@@ -5,6 +5,7 @@ import net.dv8tion.jda.api.requests.GatewayIntent;
 import org.neezo.commands.CommandRegistry;
 import org.neezo.commands.PingCommand;
 import org.neezo.commands.RepeatCommand;
+import org.neezo.commands.UserInfoCommand;
 import org.neezo.config.BotConfig;
 import org.neezo.listeners.ReadyUp;
 import org.neezo.listeners.SlashCommandListener;
@@ -28,7 +29,8 @@ public class Main {
         CommandRegistry registry = new CommandRegistry();
         registry.registerAll(
                 new PingCommand(),
-                new RepeatCommand()
+                new RepeatCommand(),
+                new UserInfoCommand()
         );
         ReadyUp ready = new ReadyUp(config.getGuildId(), registry);
         SlashCommandListener slashCommandListener = new SlashCommandListener(registry);
